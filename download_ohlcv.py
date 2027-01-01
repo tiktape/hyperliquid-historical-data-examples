@@ -5,8 +5,9 @@
 
 Arguments: coin (BTC, ETH, spot ids like @1, HIP-3 like cash:NVDA), interval
 (1m 3m 5m 15m 30m 1h 2h 4h 6h 8h 12h 1d 3d 1w; default 1m), days back
-(default 7). Writes <coin>_<interval>.csv. A free key reads the most recent
-30 days; paid keys reach back to 2025-03-23.
+(default 7). Writes <coin>_<interval>.csv. Candles at every interval go back to
+2025-03-23 (HIP-3 from listing). Keys: 1 month free, then $19/month, or a
+one-time candle pack.
 """
 
 import csv
@@ -17,7 +18,7 @@ import time
 import requests
 
 API = "https://tiktape.xyz/api/v1/ohlcv"
-GET_KEY_URL = "https://tiktape.xyz/?utm_source=github&utm_medium=example&utm_campaign=hl-data-examples#freeKeyCard"
+GET_KEY_URL = "https://tiktape.xyz/start?plan=monthly&utm_source=github&utm_medium=example&utm_campaign=hl-data-examples"
 STEP_MS = {"1m": 60_000, "3m": 180_000, "5m": 300_000, "15m": 900_000, "30m": 1_800_000,
            "1h": 3_600_000, "2h": 7_200_000, "4h": 14_400_000, "6h": 21_600_000,
            "8h": 28_800_000, "12h": 43_200_000, "1d": 86_400_000, "3d": 259_200_000,
@@ -44,7 +45,7 @@ def fetch(key, coin, interval, start_ms, end_ms):
 def main():
     key = os.environ.get("TIKTAPE_API_KEY", "").strip()
     if not key:
-        sys.exit(f"Set TIKTAPE_API_KEY first. Free key (last 30 days, no card): {GET_KEY_URL}")
+        sys.exit(f"Set TIKTAPE_API_KEY first. Get a key (1 month free, then $19/month, card required): {GET_KEY_URL}")
     coin = sys.argv[1] if len(sys.argv) > 1 else "BTC"
     interval = sys.argv[2] if len(sys.argv) > 2 else "1m"
     days = int(sys.argv[3]) if len(sys.argv) > 3 else 7

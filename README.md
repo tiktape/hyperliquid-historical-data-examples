@@ -1,7 +1,8 @@
 # Hyperliquid historical data examples
 
 Runnable Python for getting Hyperliquid historical candles (OHLCV), including
-data older than the official API's 5000-candle window.
+data older than the official API's 5000-candle window, plus requests for hourly
+funding rates and open interest.
 
 ## The limit
 
@@ -30,19 +31,61 @@ TIKTAPE_API_KEY=tt_... python download_ohlcv.py BTC 1m 7
 # wrote 10080 candles to BTC_1m.csv
 ```
 
-- 800+ markets: perps, spot (`@1`) and HIP-3 (`cash:NVDA`); intervals 1m to 1w.
+- 970+ markets: perps (delisted ones included), spot (`@1`) and HIP-3
+  (`cash:NVDA`); the script takes intervals 1m to 1w, the API also has 1M.
+- Every interval goes back to 2025-03-23 (HIP-3 from listing), 4h to 2024-08-13, 1d
+  and longer to each market's first candle.
 - Rows are `[timestamp_ms, open, high, low, close, volume]`; prices are strings.
-- Free API key (most recent 30 days, no card):
-  [tiktape.xyz](https://tiktape.xyz/?utm_source=github&utm_medium=readme&utm_campaign=hl-data-examples#freeKeyCard).
-  Full history back to 2025-03-23 is a paid plan.
+- Needs an API key: see [Get an API key](#get-an-api-key).
 
 Using CCXT? [ccxt-tiktape](https://github.com/tiktape/ccxt-tiktape) is a
 drop-in `ccxt.hyperliquid` subclass with the same `fetch_ohlcv()` signature.
+
+## Funding rates and open interest
+
+The same key reads two more datasets (Pro and its free trial, not Candle Packs):
+
+```bash
+# Hourly funding for perps, from 2023-05-12: [time_ms, fundingRate, premium]
+curl -H "X-API-Key: $TIKTAPE_API_KEY" \
+  "https://tiktape.xyz/api/v1/funding?coin=BTC&startTime=1767139200000&limit=24"
+
+# Open interest for perps, 1m to 1d, from 2023-05-20 (HIP-3 from 2026-12-11)
+curl -H "X-API-Key: $TIKTAPE_API_KEY" \
+  "https://tiktape.xyz/api/v1/oi?coin=BTC&interval=1h&startTime=1767139200000&limit=24"
+```
+
+| Dataset | Endpoint | MCP tool |
+|---|---|---|
+| OHLCV candles, 1m to 1M | `GET /api/v1/ohlcv` | `get_ohlcv` |
+| Hourly funding rates | `GET /api/v1/funding` | `get_funding` |
+| Open interest, with mark and oracle price | `GET /api/v1/oi` | `get_open_interest` |
+| Market list | `GET /api/v1/metadata` | `list_markets` |
+
+Open interest has some missing hours; each response lists them in `meta.gaps`.
+Parameters, paging and coverage: [API docs](https://tiktape.xyz/docs?utm_source=github&utm_medium=readme&utm_campaign=hl-data-examples).
+
+## Use it from an AI agent (MCP)
+
+The remote MCP server at `https://tiktape.xyz/mcp` has the four tools above. In
+Claude Code:
+
+```bash
+claude mcp add --transport http tiktape https://tiktape.xyz/mcp --header "Authorization: Bearer $TIKTAPE_API_KEY"
+```
+
+## Get an API key
+
+- **Pro Monthly**: [1 month free, then $19/month](https://tiktape.xyz/start?plan=monthly&utm_source=github&utm_medium=readme&utm_campaign=hl-data-examples).
+  Card required, cancel anytime. OHLCV, funding, open interest and MCP.
+- **Candle Packs**: [$7, $12 or $17, one-time](https://tiktape.xyz/pricing?utm_source=github&utm_medium=readme&utm_campaign=hl-data-examples#candlePackCard)
+  for 500k, 2M or 10M candles, valid 12 months. OHLCV only.
 
 ## More answers
 
 - [Why the API stops at 5,000 candles](https://tiktape.xyz/learn/hyperliquid-5000-candle-limit?utm_source=github&utm_medium=readme&utm_campaign=hl-data-examples)
 - [Where Hyperliquid historical data lives (API, S3, archives)](https://tiktape.xyz/learn/hyperliquid-historical-data-sources?utm_source=github&utm_medium=readme&utm_campaign=hl-data-examples)
+- [Historical open interest](https://tiktape.xyz/learn/hyperliquid-historical-open-interest-api?utm_source=github&utm_medium=readme&utm_campaign=hl-data-examples)
 - [Tick and trade data](https://tiktape.xyz/learn/hyperliquid-tick-data?utm_source=github&utm_medium=readme&utm_campaign=hl-data-examples)
 
 ## License
