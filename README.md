@@ -36,7 +36,7 @@ TIKTAPE_API_KEY=tt_... python download_ohlcv.py BTC 1m 7
 - Every interval goes back to 2025-03-23 (HIP-3 from listing), 4h to 2024-08-13, 1d
   and longer to each market's first candle.
 - Rows are `[timestamp_ms, open, high, low, close, volume]`; prices are strings.
-- Needs an API key: see [Get an API key](#get-an-api-key).
+- Needs an API key for full history: see [Get an API key](#get-an-api-key). **Keyless Preview Mode** (no API key required) is available for live schema/coverage (`GET https://tiktape.xyz/api/v1/coverage`, `/api/v1/metadata`) and the frozen 72h window (`2025-12-29..2025-12-31`, `BTC/ETH/SOL/HYPE/ARB/DOGE` + top-20 wallets) across all 5 datasets and `/mcp`.
 
 Using CCXT? [ccxt-tiktape](https://github.com/tiktape/ccxt-tiktape) is a
 drop-in `ccxt.hyperliquid` subclass with the same `fetch_ohlcv()` signature.
