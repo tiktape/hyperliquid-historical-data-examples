@@ -131,6 +131,13 @@ claude mcp add --transport http tiktape https://tiktape.xyz/mcp --header "Author
 - [Wallet history and past leaderboards](https://tiktape.xyz/learn/hyperliquid-wallet-history?utm_source=github&utm_medium=readme&utm_campaign=hl-data-examples)
 - [Tick and trade data](https://tiktape.xyz/learn/hyperliquid-tick-data?utm_source=github&utm_medium=readme&utm_campaign=hl-data-examples)
 
+- [Hyperliquid S3 data traps (asset_ctxs, funding, Parquet)](https://tiktape.xyz/learn/hyperliquid-s3-traps)
+- [Hyperliquid remote MCP server for AI agents (Claude Code)](https://tiktape.xyz/learn/historical-perp-data-api-ai-agents-mcp)
+- [Hyperliquid historical data APIs compared (2027)](https://tiktape.xyz/compare/hyperliquid-ohlcv)
+- [TikTape vs 0xArchive (0xArchive alternative)](https://tiktape.xyz/compare/0xarchive-alternative)
+- [TikTape vs Hyperdash (Hyperdash alternative)](https://tiktape.xyz/compare/hyperdash-alternative)
+- [TikTape vs Tardis.dev](https://tiktape.xyz/compare/tardis-hyperliquid)
+
 ## License
 
 MIT for the code. Market data is subject to the
