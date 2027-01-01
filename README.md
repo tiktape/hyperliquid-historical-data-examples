@@ -2,7 +2,7 @@
 
 Runnable Python for getting Hyperliquid historical candles (OHLCV), including
 data older than the official API's 5000-candle window, plus requests for hourly
-funding rates, open interest and liquidations.
+funding rates, open interest, liquidations and wallet history.
 
 ## The limit
 
@@ -41,9 +41,9 @@ TIKTAPE_API_KEY=tt_... python download_ohlcv.py BTC 1m 7
 Using CCXT? [ccxt-tiktape](https://github.com/tiktape/ccxt-tiktape) is a
 drop-in `ccxt.hyperliquid` subclass with the same `fetch_ohlcv()` signature.
 
-## Funding rates, open interest and liquidations
+## Funding rates, open interest, liquidations and wallets
 
-The same key reads three more datasets (Pro and its free trial, not Candle Packs):
+The same key reads four more datasets (Pro and its free trial, not Candle Packs):
 
 ```bash
 # Hourly funding for perps, from 2023-05-12: [time_ms, fundingRate, premium]
@@ -57,6 +57,10 @@ curl -H "X-API-Key: $TIKTAPE_API_KEY" \
 # Liquidation fills for perps, from 2025-07-28, updated hourly
 curl -H "X-API-Key: $TIKTAPE_API_KEY" \
   "https://tiktape.xyz/api/v1/liquidations?coin=BTC&startTime=1760130900000&limit=24"
+
+# Top traders as they ranked on a past date, from 2025-11-18, updated daily
+curl -H "X-API-Key: $TIKTAPE_API_KEY" \
+  "https://tiktape.xyz/api/v1/wallets/leaderboard?date=2026-06-30&window=30d&exclude_mm=true&limit=25"
 ```
 
 | Dataset | Endpoint | MCP tool |
@@ -65,10 +69,13 @@ curl -H "X-API-Key: $TIKTAPE_API_KEY" \
 | Hourly funding rates | `GET /api/v1/funding` | `get_funding` |
 | Open interest, with mark and oracle price | `GET /api/v1/oi` | `get_open_interest` |
 | Liquidation fills | `GET /api/v1/liquidations` | `get_liquidations` |
+| Wallet directory, 3.2M+ addresses | `GET /api/v1/wallets` | `list_wallets` |
+| One wallet's PnL and volume per day | `GET /api/v1/wallets/{address}/daily` | `get_wallet_daily` |
+| Top traders as of a past date | `GET /api/v1/wallets/leaderboard` | `get_wallet_leaderboard` |
 | Market list | `GET /api/v1/metadata` | `list_markets` |
 
 Open interest has some missing hours; each response lists them in `meta.gaps`.
-Liquidations up to 2026-12-20: [Data: Hydromancer Reservoir (reservoir.hydromancer.xyz)](https://reservoir.hydromancer.xyz), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), re-partitioned and re-sorted by TikTape.
+Liquidations up to 2026-12-20, and wallet history from 2025-11-18 to 2026-12-20: [Data: Hydromancer Reservoir (reservoir.hydromancer.xyz)](https://reservoir.hydromancer.xyz), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), re-partitioned, re-sorted and added up per wallet and day by TikTape.
 Parameters, paging and coverage: [API docs](https://tiktape.xyz/docs?utm_source=github&utm_medium=readme&utm_campaign=hl-data-examples).
 
 ## Load it into your backtester
@@ -101,7 +108,7 @@ plumbing. Hours without open interest stay empty and are counted in the output.
 
 ## Use it from an AI agent (MCP)
 
-The remote MCP server at `https://tiktape.xyz/mcp` has the five tools above. In
+The remote MCP server at `https://tiktape.xyz/mcp` has the eight tools above. In
 Claude Code:
 
 ```bash
@@ -111,7 +118,7 @@ claude mcp add --transport http tiktape https://tiktape.xyz/mcp --header "Author
 ## Get an API key
 
 - **Pro Monthly**: [14-day free trial, then $19/month](https://tiktape.xyz/start?plan=monthly&utm_source=github&utm_medium=readme&utm_campaign=hl-data-examples).
-  Card required, cancel anytime. OHLCV, funding, open interest, liquidations and MCP.
+  Card required, cancel anytime. OHLCV, funding, open interest, liquidations, wallets and MCP.
 - **Candle Packs**: [$7, $12 or $17, one-time](https://tiktape.xyz/pricing?utm_source=github&utm_medium=readme&utm_campaign=hl-data-examples#candlePackCard)
   for 500k, 2M or 10M candles, valid 12 months. OHLCV only.
 
@@ -121,6 +128,7 @@ claude mcp add --transport http tiktape https://tiktape.xyz/mcp --header "Author
 - [Where Hyperliquid historical data lives (API, S3, archives)](https://tiktape.xyz/learn/hyperliquid-historical-data-sources?utm_source=github&utm_medium=readme&utm_campaign=hl-data-examples)
 - [Historical open interest](https://tiktape.xyz/learn/hyperliquid-historical-open-interest-api?utm_source=github&utm_medium=readme&utm_campaign=hl-data-examples)
 - [Liquidations](https://tiktape.xyz/learn/hyperliquid-liquidations?utm_source=github&utm_medium=readme&utm_campaign=hl-data-examples)
+- [Wallet history and past leaderboards](https://tiktape.xyz/learn/hyperliquid-wallet-history?utm_source=github&utm_medium=readme&utm_campaign=hl-data-examples)
 - [Tick and trade data](https://tiktape.xyz/learn/hyperliquid-tick-data?utm_source=github&utm_medium=readme&utm_campaign=hl-data-examples)
 
 ## License
