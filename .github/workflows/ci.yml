@@ -16,4 +16,4 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python -m py_compile download_ohlcv.py official_api_limit.py
+      - run: python -m py_compile download_ohlcv.py official_api_limit.py examples/*.py
