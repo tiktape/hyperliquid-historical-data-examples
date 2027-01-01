@@ -6,8 +6,8 @@
 Arguments: coin (BTC, ETH, spot ids like @1, HIP-3 like cash:NVDA), interval
 (1m 3m 5m 15m 30m 1h 2h 4h 6h 8h 12h 1d 3d 1w; default 1m), days back
 (default 7). Writes <coin>_<interval>.csv. Candles at every interval go back to
-2025-03-23 (HIP-3 from listing). Keys: 1 month free, then $19/month, or a
-one-time candle pack.
+2025-03-23 (HIP-3 from listing). Keys: 14-day free trial, then $19/month,
+or a one-time candle pack.
 """
 
 import csv
@@ -45,7 +45,7 @@ def fetch(key, coin, interval, start_ms, end_ms):
 def main():
     key = os.environ.get("TIKTAPE_API_KEY", "").strip()
     if not key:
-        sys.exit(f"Set TIKTAPE_API_KEY first. Get a key (1 month free, then $19/month, card required): {GET_KEY_URL}")
+        sys.exit(f"Set TIKTAPE_API_KEY first. Get a key (14-day free trial, then $19/month, card required): {GET_KEY_URL}")
     coin = sys.argv[1] if len(sys.argv) > 1 else "BTC"
     interval = sys.argv[2] if len(sys.argv) > 2 else "1m"
     days = int(sys.argv[3]) if len(sys.argv) > 3 else 7
