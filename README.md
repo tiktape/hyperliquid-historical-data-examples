@@ -59,6 +59,7 @@ python3 examples/wallet_leaderboard_preview.py
 ```
 
 Both scripts also honor `TIKTAPE_API_KEY` if you want to adapt them for full history.
+Need to read Hyperliquid's official Requester-Pays S3 archives directly? See [`s3-archive-parser/`](s3-archive-parser) for verified streaming Python parsers (`boto3` + `lz4.frame`) across all 5 prefixes and our [measured S3 archive sizes & AWS egress economics guide](https://tiktape.xyz/learn/how-to-read-hyperliquid-s3-archive).
 See the [API docs](https://tiktape.xyz/docs),
 [historical open interest guide](https://tiktape.xyz/learn/hyperliquid-historical-open-interest-api),
 [wallet history guide](https://tiktape.xyz/learn/hyperliquid-wallet-history),
