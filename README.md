@@ -41,6 +41,31 @@ TIKTAPE_API_KEY=tt_... python download_ohlcv.py BTC 1m 7
 Using CCXT? [ccxt-tiktape](https://github.com/tiktape/ccxt-tiktape) is a
 drop-in `ccxt.hyperliquid` subclass with the same `fetch_ohlcv()` signature.
 
+## Try it with zero API key (Keyless 72h Preview)
+
+Two self-contained scripts in [`examples/`](examples) run out of the box with
+**no API key** and **no third-party dependencies** (Python standard library only)
+against TikTape's live Keyless 72h Preview (`2025-12-29..2025-12-31 UTC`,
+`BTC/ETH/SOL/HYPE/ARB/DOGE` + top-20 wallets):
+
+| Script | What it does |
+|---|---|
+| [`liquidation_oi_cascade_preview.py`](examples/liquidation_oi_cascade_preview.py) | Pulls BTC, ETH and HYPE liquidations, hourly open interest and funding rates; summarizes 72h OI delta and ranks top hourly liquidation clusters |
+| [`wallet_leaderboard_preview.py`](examples/wallet_leaderboard_preview.py) | Pulls the historical 30-day Hyperliquid trader leaderboard (`exclude_mm=true`) and daily realized PnL / top coins for the top 3 traders |
+
+```bash
+python3 examples/liquidation_oi_cascade_preview.py
+python3 examples/wallet_leaderboard_preview.py
+```
+
+Both scripts also honor `TIKTAPE_API_KEY` if you want to adapt them for full history.
+See the [API docs](https://tiktape.xyz/docs),
+[historical open interest guide](https://tiktape.xyz/learn/hyperliquid-historical-open-interest-api),
+[wallet history guide](https://tiktape.xyz/learn/hyperliquid-wallet-history),
+[Hyperliquid S3 data traps](https://tiktape.xyz/learn/hyperliquid-s3-traps),
+[TikTape vs 0xArchive](https://tiktape.xyz/compare/0xarchive-alternative), and
+[TikTape vs Hyperdash](https://tiktape.xyz/compare/hyperdash-alternative).
+
 ## Funding rates, open interest, liquidations and wallets
 
 The same key reads four more datasets (Pro and its free trial, not Candle Packs):
